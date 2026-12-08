@@ -8,6 +8,7 @@ import { bootOnce, bootstrap, getState, markAutoUpdateChecked, setNavOpen, setFo
 import { fetchUpdateCheck, publishUpdateCheck, useInstalledVersions } from '../lib/update-check';
 import { failedRetriesAfter, hostSeemsStopped } from '../lib/connection-retry';
 import { Sidebar } from './Sidebar';
+import { SystemMeters } from '../components/SystemMeters';
 import { CommandPalette } from './CommandPalette';
 import { ShortcutsDialog } from './Shortcuts';
 import { FolderPathDialog } from '../components/FolderPathDialog';
@@ -112,6 +113,7 @@ function AppShell() {
         {tr(focus && location.route === 'chat' ? <FocusBar /> : null)}
         {tr(!ready ? <BootSkeleton /> : <Suspense fallback={<BootSkeleton />}><RouteView route={routeShown}/></Suspense>)}
       </main>
+      <SystemMeters/>
       <CommandPalette open={paletteOpen}/>
       <Dialog open={settingsWanted && !!settingsCode} title={tr("Settings")} className="settings-dialog" onClose={closeSettings}>{settingsCode ? <settingsCode.SettingsScreen /> : null}</Dialog>
       <ShortcutsDialog />

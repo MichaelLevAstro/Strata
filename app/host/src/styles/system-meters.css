@@ -1,0 +1,53 @@
+/* Always-visible RAM and VRAM bars at the bottom-right of the window. */
+.sysmeters {
+  position: fixed;
+  right: var(--st-s-3);
+  bottom: var(--st-s-3);
+  z-index: 5;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-end;
+  gap: var(--st-s-2);
+  padding: var(--st-s-2);
+  border-radius: var(--st-r-md);
+  background: color-mix(in srgb, var(--st-surface) 85%, transparent);
+  border: 1px solid var(--st-line-soft);
+  font-family: var(--st-font-mono);
+  pointer-events: none;
+}
+.sysmeter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--st-s-1);
+  font-size: 10px;
+  line-height: 1;
+  color: var(--st-ink-muted);
+  pointer-events: auto;
+}
+.sysmeter__track {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  width: 8px;
+  height: 72px;
+  overflow: hidden;
+  border-radius: var(--st-r-pill);
+  background: var(--st-line-soft);
+}
+.sysmeter__fill {
+  width: 100%;
+  background: var(--st-accent);
+  transition: height var(--st-dur) var(--st-ease);
+}
+.sysmeter__fill[data-tone='warn'] {
+  background: var(--st-warn);
+}
+.sysmeter__fill[data-tone='danger'] {
+  background: var(--st-danger);
+}
+@media (max-width: 720px) {
+  .sysmeters {
+    display: none;
+  }
+}
